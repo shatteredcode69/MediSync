@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Protect sensitive directories
+RewriteRule ^(config|includes|database)/ - [F,L]
+
+# Optional: redirect to index if needed
+# RewriteRule ^$ index.php [L]
